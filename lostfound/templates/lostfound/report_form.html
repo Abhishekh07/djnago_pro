@@ -1,0 +1,26 @@
+{% extends 'lostfound/base.html' %}
+
+{% block title %}Report {{ type }} Item{% endblock %}
+
+{% block content %}
+<div style="max-width: 600px; margin: 0 auto;">
+    <div class="card">
+        <h2 style="margin-bottom: 2rem;">Report {{ type }} Item</h2>
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            {% for field in form %}
+                <div class="form-group">
+                    <label style="font-weight: 600; color: var(--text-muted);">{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.errors %}
+                        <div style="color: #ef4444; margin-top: -1rem; margin-bottom: 1rem; font-size: 0.875rem;">
+                            {{ field.errors }}
+                        </div>
+                    {% endif %}
+                </div>
+            {% endfor %}
+            <button type="submit" class="btn" style="width: 100%;">Submit Report</button>
+        </form>
+    </div>
+</div>
+{% endblock %}
